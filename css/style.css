@@ -1,0 +1,473 @@
+/* =========================
+   RESET & GLOBAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --red: #e23744;
+    --dark-red: #b91c2b;
+    --light-red: #fff1f2;
+    --white: #ffffff;
+    --dark: #222222;
+    --gray: #777777;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--dark);
+    background-color: #ffffff;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: linear-gradient(135deg, #e23744, #b91c2b);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 5px 20px rgba(185, 28, 43, 0.15);
+}
+
+.logo img {
+    width: 123px;
+    transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.08);
+}
+
+header ul {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    list-style: none;
+}
+
+header ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    position: relative;
+    transition: 0.3s;
+}
+
+header ul li a:hover {
+    color: #ffe0e3;
+}
+
+header ul li a::after {
+    content: "";
+    width: 0;
+    height: 2px;
+    background: white;
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    transition: width 0.3s;
+}
+
+header ul li a:hover::after {
+    width: 100%;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+main > section:first-child {
+    min-height: 85vh;
+    padding: 70px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        url("/New folder/bg.png")
+}
+
+
+/* Background decorations */
+
+main > section:first-child::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: rgba(226, 55, 68, 0.08);
+    border-radius: 50%;
+    top: -150px;
+    left: -100px;
+}
+
+main > section:first-child::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: rgba(226, 55, 68, 0.06);
+    border-radius: 50%;
+    bottom: -200px;
+    right: -150px;
+}
+
+
+/* Hero image */
+
+main > section:first-child img {
+    width: 220px;
+    max-width: 80%;
+    margin-bottom: 30px;
+
+    position: relative;
+    z-index: 1;
+
+    filter: drop-shadow(0 12px 20px rgba(226, 55, 68, 0.15));
+
+    animation: floating 3s ease-in-out infinite;
+}
+
+
+/* Hero text */
+
+main > section:first-child p {
+    max-width: 850px;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: #252525;
+    margin-bottom: 35px;
+
+    position: relative;
+    z-index: 1;
+
+    animation: fadeUp 1s ease;
+}
+
+
+/* Location input */
+
+main > section:first-child input {
+    width: 550px;
+    max-width: 90%;
+
+    padding: 20px 25px;
+    font-size: 16px;
+
+    border: 2px solid #eeeeee;
+    border-radius: 15px;
+    outline: none;
+
+    background: white;
+    color: #333333;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+    position: relative;
+    z-index: 1;
+
+    transition: all 0.3s ease;
+}
+
+main > section:first-child input::placeholder {
+    color: #999999;
+}
+
+main > section:first-child input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 5px rgba(226, 55, 68, 0.12);
+    transform: translateY(-3px);
+}
+
+
+/* =========================
+   FOOD SECTION
+========================= */
+
+.food-section {
+    padding: 80px 8%;
+    background: #ffffff;
+}
+
+
+/* Section heading */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.subtitle {
+    display: inline-block;
+    color: var(--red);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 span {
+    color: var(--red);
+}
+
+.section-heading p {
+    color: var(--gray);
+    font-size: 16px;
+}
+
+
+/* Food container */
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+
+/* Food cards */
+
+.food-card {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+
+    text-align: center;
+
+    border: 1px solid #eeeeee;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+
+    transition: all 0.35s ease;
+    overflow: hidden;
+}
+
+.food-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(226, 55, 68, 0.15);
+    border-color: #ffd0d5;
+}
+
+
+/* Food images */
+
+.food-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 20px;
+
+    transition: transform 0.4s ease;
+}
+
+.food-card:hover img {
+    transform: scale(1.04);
+}
+
+
+/* Food titles */
+
+.food-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #292929;
+}
+
+.food-card p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: linear-gradient(135deg, #c91e35, #9f1427);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 14px;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes floating {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+    .food-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    main > section:first-child p {
+        font-size: 32px;
+    }
+
+    .section-heading h2 {
+        font-size: 32px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 18px 5%;
+    }
+
+    header ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    header ul li a {
+        font-size: 12px;
+    }
+
+    main > section:first-child {
+        min-height: 75vh;
+        padding: 50px 15px;
+    }
+
+    main > section:first-child img {
+        width: 150px;
+    }
+
+    main > section:first-child p {
+        font-size: 25px;
+    }
+
+    main > section:first-child input {
+        width: 100%;
+        padding: 17px;
+        font-size: 14px;
+    }
+
+    .food-section {
+        padding: 60px 5%;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .food-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .food-card img {
+        height: 230px;
+    }
+}
+/* =========================
+   FOOD CARD SCROLL REVEAL
+========================= */
+
+.food-card {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.food-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================
+   TOAST MESSAGE
+========================= */
+
+.toast-message {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+
+    transform: translate(-50%, 30px);
+
+    background: #e23744;
+    color: white;
+
+    padding: 15px 25px;
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    box-shadow: 0 8px 25px rgba(226, 55, 68, 0.3);
+
+    opacity: 0;
+    z-index: 9999;
+
+    transition: all 0.4s ease;
+}
+
+.toast-message.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
